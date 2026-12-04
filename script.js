@@ -38,7 +38,6 @@ async function inflate(u, limit = 8e6) {
   return concat(parts);
 }
 
-// ===== PART 2 START: EXIF(TIFF)解析 =====
 const TAGS0 = {0x010E:'ImageDescription',0x010F:'Make',0x0110:'Model',0x0112:'Orientation',0x0131:'Software',0x0132:'DateTime',0x013B:'Artist',0x013C:'HostComputer',0x8298:'Copyright'};
 const TAGSE = {0x829A:'ExposureTime',0x829D:'FNumber',0x8827:'ISO',0x9003:'DateTimeOriginal',0x9004:'DateTimeDigitized',0x9209:'Flash',0x920A:'FocalLength',0x927C:'MakerNote',0x9286:'UserComment',0xA001:'ColorSpace',0xA002:'PixelXDimension',0xA003:'PixelYDimension',0xA405:'FocalLengthIn35mm',0xA430:'CameraOwnerName',0xA431:'BodySerialNumber',0xA433:'LensMake',0xA434:'LensModel',0xA435:'LensSerialNumber'};
 const TAGSG = {1:'GPSLatitudeRef',2:'GPSLatitude',3:'GPSLongitudeRef',4:'GPSLongitude',5:'GPSAltitudeRef',6:'GPSAltitude',0x1D:'GPSDateStamp'};
@@ -102,7 +101,6 @@ function parseTiff(u, st) {
   } catch (e) { return null; }
 }
 
-// ===== PART 3A START: JPEG / PNG 解析 =====
 function newResult() {
   return { fmt: '', width: 0, height: 0, exif: null, xmp: [], pngText: [], comments: [], iptc: [], jumbf: [] };
 }
@@ -192,7 +190,6 @@ async function parsePNG(u, r) {
   }
 }
 
-// ===== PART 3B START: WebP / GIF / HEIC・AVIF 解析、形式判定 =====
 function parseWebP(u, r) {
   const dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
   let p = 12;
@@ -312,7 +309,6 @@ async function parseFile(u) {
   return r;
 }
 
-// ===== PART 4 START: 判定ロジック =====
 const KW = [
   [/Midjourney/i, 'Midjourney'],
   [/DALL[\s·•\-_]?E/i, 'DALL·E'],
@@ -435,7 +431,6 @@ function evaluate(r) {
   return { ev, verdict, cam, gps, c2pa, srcs };
 }
 
-// ===== PART 5 START: 結果表示・UI =====
 let curUrl = null;
 
 const fmtSize = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
